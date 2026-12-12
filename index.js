@@ -66,3 +66,17 @@ client.once('ready', () => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+
+process.on('unhandledRejection', (err) => {
+    console.error('UNHANDLED REJECTION:', err);
+});
+
+process.on('uncaughtException', (err) => {
+    console.error('UNCAUGHT EXCEPTION:', err);
+});
+
+console.log('TOKEN LENGTH:', process.env.DISCORD_TOKEN ? process.env.DISCORD_TOKEN.length : 'MISSING');
+
+client.login(process.env.DISCORD_TOKEN)
+    .then(() => console.log('LOGIN SUCCESS'))
+    .catch((err) => console.error('LOGIN FAILED:', err));
