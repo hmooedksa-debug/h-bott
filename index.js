@@ -65,4 +65,6 @@ client.once('ready', () => {
     }, 15000);
 });
 
-client.login(process.env.DISCORD_TOKEN);
+client.login(process.env.DISCORD_TOKEN)
+  .then(() => console.log('Token accepted, connecting to gateway...'))
+  .catch(err => console.error('LOGIN ERROR:', err));
